@@ -37,16 +37,5 @@
 5. กดปุ่มล็อค (เช่น `F` หรือตามที่กำหนดไว้ในหน้าเว็บ) เพื่อเริ่มต้นการทำงาน Aimbot ขณะตั้งเป้า
 6. สามารถกดปุ่ม `F1` ในเกมเพื่อ เปิด/ปิด การทำงานของ Aimbot ได้ทันที (ส่งเสียง Beep เพื่อยืนยันสถานะ)
 
-## 🛠️ การตั้งค่าการอัพโหลดลง GitHub
 
-แนะนำให้ละเว้นไฟล์แคชที่เกิดจากการคอมไพล์ก่อนทำการ Push โค้ด ด้วยไฟล์ `.gitignore` (มีเตรียมไว้ให้แล้ว)
 
-คำสั่งนำโปรเจคขึ้น GitHub:
-```bash
-git init
-git add .
-git commit -m "Initial commit: Zig Color Aimbot with DXGI & WebUI"
-git branch -M main
-git remote add origin <URL ของ Repository>
-git push -u origin main
-```
