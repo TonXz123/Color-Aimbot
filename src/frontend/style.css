@@ -1,0 +1,161 @@
+/* 
+  ตั้งค่าพื้นฐานของหน้าจอ
+  - ใช้ฟอนต์ Inter
+  - พื้นหลังสีดำเข้ม
+  - จัดให้อยู่กึ่งกลางหน้าจอเสมอ
+*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a; /* สีน้ำเงินเข้มจัด */
+    color: #f8fafc; /* ข้อความสีขาวสว่าง */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 
+  การตกแต่งส่วนกล่องควบคุมแบบ Glassmorphism (กระจกฝ้า)
+*/
+.glass-panel {
+    background: rgba(30, 41, 59, 0.7); /* สีพื้นหลังกึ่งโปร่งใส */
+    backdrop-filter: blur(12px); /* เอฟเฟกต์เบลอพื้นหลัง */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* ขอบบางๆ สีขาว */
+    border-radius: 16px; /* มุมโค้งมน */
+    padding: 2rem;
+    width: 350px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* เงาให้ดูมีมิติ */
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #38bdf8; /* สีนำ้เงินฟ้า */
+    margin-bottom: 1.5rem;
+}
+
+/* กลุ่มของการตั้งค่าแต่ละอัน */
+.control-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.control-group label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: #cbd5e1;
+}
+
+/* ตกแต่งแถบเลื่อน (Slider) */
+input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8; /* สีของสไลเดอร์ */
+}
+
+/* ตกแต่งปุ่มเลือกสี */
+input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: none;
+}
+
+/* ตกแต่งปุ่มกดอัปเดตตั้งค่า */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #0ea5e9;
+    transform: translateY(-2px); /* ลอยขึ้นตอนเมาส์ชี้ */
+}
+
+/* ข้อความแจ้งสถานะ */
+#status-message {
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    height: 1rem;
+    color: #10b981; /* สีเขียวสำหรับสำเร็จ */
+}
+
+/* --- Toggle Switch CSS --- */
+/* ส่วนนี้คือ CSS สำหรับทำปุ่มเปิด-ปิดทรงแคปซูล */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #38bdf8;
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* --- Key Bind Button --- */
+.key-bind-btn {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 2px solid #475569 !important;
+    transition: all 0.3s ease;
+}
+.key-bind-btn:hover {
+    background-color: #475569 !important;
+    border-color: #38bdf8 !important;
+}
+.key-bind-btn.listening {
+    background-color: #1e3a5f !important;
+    border-color: #38bdf8 !important;
+    animation: pulse-glow 1s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.6); }
+}

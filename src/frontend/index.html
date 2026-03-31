@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aimbot Control Panel</title>
+    <!-- นำเข้าไฟล์ CSS สำหรับตกแต่ง -->
+    <link rel="stylesheet" href="style.css">
+    <!-- นำเข้าฟอนต์จาก Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- กรอบหลักของ UI แบบ Glassmorphism (ใสๆ เบลอๆ) -->
+    <div class="glass-panel">
+        <h1>Control Panel</h1>
+
+        <!-- ส่วนตั้งค่าการเปิด/ปิดการทำงาน ของ FOV Overlay -->
+        <div class="control-group">
+            <label for="overlay-toggle">Show FOV Overlay</label>
+            <label class="switch">
+                <!-- Checkbox สำหรับเปิด/ปิด Overlay -->
+                <input type="checkbox" id="overlay-toggle" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <!-- ส่วนเปิด/ปิดระบบ Aimbot โดยรวม -->
+        <div class="control-group">
+            <label style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Enable Aimbot (F1)</span>
+                <label class="switch">
+                    <input type="checkbox" id="aimbot-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+            </label>
+        </div>
+
+        <!-- ส่วนตั้งค่าขนาดของกรอบ FOV (Field of View) -->
+        <div class="control-group">
+            <label for="fov-size">FOV Size (<span id="fov-value">200</span>px)</label>
+            <!-- แถบเลื่อน (Slider) สำหรับปรับขนาด 50 ถึง 600 -->
+            <input type="range" id="fov-size" min="50" max="900" value="200">
+        </div>
+
+        <!-- ส่วนเลือกสีเป้าหมายที่จะให้ทำงาน (ได้หลายสี) -->
+        <div class="control-group">
+            <label>Target Colors</label>
+            <div id="color-list">
+                <!-- Javascript จะเอาตัวเลือกสีมาใส่ตรงนี้ -->
+            </div>
+            <button id="add-color-btn" style="margin-top: 10px; background-color: #334155; color: white;">+ Add
+                Color</button>
+        </div>
+
+        <!-- ส่วนตั้งค่าความคลาดเคลื่อนของสี (ยิ่งมาก ยิ่งยิงมั่วสีใกล้เคียงได้) -->
+        <div class="control-group">
+            <label for="tolerance">Color Tolerance (<span id="tol-value">20</span>)</label>
+            <!-- แถบเลื่อนปรับค่า 0 ถึง 100 -->
+            <input type="range" id="tolerance" min="0" max="100" value="2">
+        </div>
+
+        <!-- ส่วนตั้งค่าความเร็วเมาส์ -->
+        <div class="control-group">
+            <label for="smooth-factor">Smooth Factor (<span id="smooth-value">4</span>)</label>
+            <input type="range" id="smooth-factor" min="1" max="20" value="4">
+        </div>
+
+        <div class="control-group">
+            <label for="max-speed">Max Speed (<span id="speed-value">300</span>)</label>
+            <input type="range" id="max-speed" min="1" max="2000" value="300">
+        </div>
+
+        <!-- ส่วนตั้งค่า Offset ชดเชยตำแหน่งเป้า -->
+        <div class="control-group">
+            <label for="offset-x">Offset X (<span id="offx-value">15</span>)</label>
+            <input type="range" id="offset-x" min="-50" max="50" value="15">
+        </div>
+
+        <div class="control-group">
+            <label for="offset-y">Offset Y (<span id="offy-value">2</span>)</label>
+            <input type="range" id="offset-y" min="-50" max="50" value="2">
+        </div>
+
+        <!-- ส่วนตั้งค่าปุ่มล็อค (Lock Key) -->
+        <div class="control-group">
+            <label>Lock Key</label>
+            <button id="lock-key-btn" class="key-bind-btn" type="button">F</button>
+            <small style="color: #94a3b8; margin-top: 4px;">Click then press a key to bind</small>
+        </div>
+
+        <!-- ปุ่มบันทึกและส่งข้อมูลไปให้ Zig Backend -->
+        <button id="apply-btn">Apply Settings</button>
+        <!-- ข้อความแจ้งสถานะ -->
+        <p id="status-message"></p>
+    </div>
+
+    <!-- นำเข้าไฟล์ JavaScript สำหรับจัดการการทำงาน -->
+    <script src="app.js"></script>
+</body>
+
+</html>
